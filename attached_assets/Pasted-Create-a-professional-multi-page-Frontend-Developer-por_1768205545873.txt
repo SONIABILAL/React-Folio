@@ -1,0 +1,75 @@
+Create a professional multi-page Frontend Developer portfolio website.
+
+Developer Details:
+- Name: Sonia Bilal
+- Role: Frontend Developer
+- Experience: 1 year
+- Email: soniabilal131358@gmail.com
+- Phone / WhatsApp Number: 03176153106
+
+Tech Stack & Skills:
+HTML, CSS, JavaScript, React, Next.js, TypeScript,
+Tailwind CSS, Python, PostgreSQL, GitHub,
+Prompt Engineering, Figma, Canva
+
+Technical Requirements:
+- Use React (Vite) or Next.js
+- Use modern component-based architecture
+- Use Tailwind CSS for styling
+- Implement Light Mode and Dark Mode toggle across the entire website
+- Primary brand color must be: #edaf1c
+- Fully responsive (mobile, tablet, desktop)
+
+Pages & Sections (VERY IMPORTANT):
+Each page must contain at least 4 to 5 sections.
+
+Pages:
+1. Home Page
+   - Hero Section (Name, role, CTA buttons)
+   - Skills Highlights
+   - Experience Overview
+   - Featured Projects
+   - Contact CTA
+
+2. About Page
+   - Professional Introduction
+   - Experience Timeline (1 year)
+   - Tools & Technologies
+   - Education / Learning Journey
+   - Personal Strengths
+
+3. Skills Page
+   - Frontend Skills
+   - Backend / Database Skills
+   - Design Tools
+   - Development Tools
+   - Soft Skills
+
+4. Projects Page
+   - Project Cards (with description, tech stack)
+   - Live Demo Buttons
+   - GitHub Links
+   - Case Study Section
+   - Future Projects Section
+
+5. Contact Page
+   - Contact Form
+   - Email Display
+   - Phone & WhatsApp Section
+   - Social Links
+   - Call-to-Action Section
+
+Global Features (Must be on EVERY page):
+- Floating WhatsApp button using number 03176153106
+- Floating Phone Call button using number 03176153106
+- Navbar with routing
+- Footer with contact details
+- Light/Dark mode toggle visible on all pages
+
+IMPORTANT OUTPUT INSTRUCTIONS:
+- Make the project fully compatible with Replit
+- Provide complete folder structure and full file-wise code
+- Use React Router (if React)
+- Do NOT provide only code snippets
+- Provide a complete runnable project ready for deployment
+- Clean, professional UI suitable for a strong developer portfolio
