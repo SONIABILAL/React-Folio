@@ -17,7 +17,8 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Mail, MapPin, Phone, Send, MessageSquare, Briefcase } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 
 export default function Contact() {
   const form = useForm<InsertMessage>({
@@ -42,7 +43,7 @@ export default function Contact() {
   return (
     <PageTransition>
       <Navigation />
-      <main className="flex-1 container mx-auto px-4 py-12 md:py-20">
+      <main className="flex-1 container mx-auto px-4 py-12 md:py-20 pt-24 md:pt-32">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-24">
             <motion.div
@@ -50,30 +51,48 @@ export default function Contact() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <h1 className="text-4xl md:text-5xl font-display font-bold mb-6">Get in Touch</h1>
+              <h1 className="text-4xl md:text-5xl font-display font-bold mb-6">Let's <span className="text-primary">Connect</span></h1>
               <p className="text-xl text-muted-foreground mb-12">
-                Have a project in mind or just want to say hi? I'm currently open to new opportunities
-                and would love to hear from you.
+                I'm currently looking for new opportunities and collaborations. 
+                Whether you have a question or just want to say hi, I'll try my best to get back to you!
               </p>
 
-              <div className="space-y-8">
+              <div className="space-y-6">
                 <ContactInfo 
                   icon={Mail} 
                   label="Email" 
-                  value="hello@example.com" 
-                  href="mailto:hello@example.com" 
+                  value="soniabilal131358@gmail.com" 
+                  href="mailto:soniabilal131358@gmail.com" 
                 />
                 <ContactInfo 
                   icon={Phone} 
-                  label="Phone" 
-                  value="+1 (555) 123-4567" 
-                  href="tel:+15551234567" 
+                  label="Phone & WhatsApp" 
+                  value="03176153106" 
+                  href="tel:03176153106" 
                 />
                 <ContactInfo 
-                  icon={MapPin} 
-                  label="Location" 
-                  value="San Francisco, CA" 
+                  icon={SiWhatsapp} 
+                  label="WhatsApp Direct" 
+                  value="Click to Chat" 
+                  href="https://wa.me/03176153106"
+                  primary
                 />
+                <ContactInfo 
+                  icon={Briefcase} 
+                  label="Availability" 
+                  value="Open for Frontend Projects" 
+                />
+              </div>
+
+              {/* Call-to-Action Section */}
+              <div className="mt-12 p-8 rounded-2xl bg-primary/5 border border-primary/10">
+                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                  <MessageSquare className="text-primary" /> Why collaborate?
+                </h3>
+                <p className="text-muted-foreground text-sm">
+                  I focus on delivering high-quality, responsive designs using the latest tech stack. 
+                  Let's turn your ideas into functional digital reality.
+                </p>
               </div>
             </motion.div>
 
@@ -94,8 +113,8 @@ export default function Contact() {
                         <FormLabel>Name</FormLabel>
                         <FormControl>
                           <Input 
-                            placeholder="John Doe" 
-                            className="bg-background/50 h-12" 
+                            placeholder="Your Name" 
+                            className="bg-background/50 h-12 border-border/50 focus:border-primary" 
                             {...field} 
                           />
                         </FormControl>
@@ -112,8 +131,8 @@ export default function Contact() {
                         <FormLabel>Email</FormLabel>
                         <FormControl>
                           <Input 
-                            placeholder="john@example.com" 
-                            className="bg-background/50 h-12" 
+                            placeholder="email@example.com" 
+                            className="bg-background/50 h-12 border-border/50 focus:border-primary" 
                             {...field} 
                           />
                         </FormControl>
@@ -130,8 +149,8 @@ export default function Contact() {
                         <FormLabel>Message</FormLabel>
                         <FormControl>
                           <Textarea 
-                            placeholder="Tell me about your project..." 
-                            className="bg-background/50 min-h-[150px] resize-none" 
+                            placeholder="How can I help you?" 
+                            className="bg-background/50 min-h-[150px] resize-none border-border/50 focus:border-primary" 
                             {...field} 
                           />
                         </FormControl>
@@ -164,22 +183,22 @@ export default function Contact() {
   );
 }
 
-function ContactInfo({ icon: Icon, label, value, href }: { icon: any, label: string, value: string, href?: string }) {
+function ContactInfo({ icon: Icon, label, value, href, primary }: { icon: any, label: string, value: string, href?: string, primary?: boolean }) {
   const content = (
-    <div className="flex items-start gap-4 p-4 rounded-xl hover:bg-muted/50 transition-colors cursor-pointer">
-      <div className="p-3 rounded-lg bg-primary/10 text-primary">
+    <div className={`flex items-start gap-4 p-4 rounded-xl transition-all duration-300 ${primary ? 'bg-primary/10 border border-primary/20 hover:bg-primary/20' : 'hover:bg-muted/50 border border-transparent'}`}>
+      <div className={`p-3 rounded-lg ${primary ? 'bg-primary text-white' : 'bg-primary/10 text-primary'}`}>
         <Icon className="w-5 h-5" />
       </div>
       <div>
-        <h3 className="font-medium text-muted-foreground text-sm mb-1">{label}</h3>
-        <p className="font-display font-semibold text-lg">{value}</p>
+        <h3 className="font-medium text-muted-foreground text-xs uppercase tracking-wider mb-1">{label}</h3>
+        <p className={`font-display font-semibold ${primary ? 'text-primary' : ''}`}>{value}</p>
       </div>
     </div>
   );
 
   if (href) {
     return (
-      <a href={href} className="block">
+      <a href={href} className="block" target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}>
         {content}
       </a>
     );

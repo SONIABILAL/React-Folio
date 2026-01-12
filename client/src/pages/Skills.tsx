@@ -8,29 +8,48 @@ import {
   Database, 
   Wrench, 
   Smartphone,
-  Server
+  Server,
+  PenTool,
+  Cpu,
+  Zap
 } from "lucide-react";
 
 const skillCategories = [
   {
-    title: "Frontend",
+    title: "Frontend Development",
     icon: Layout,
-    skills: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Framer Motion", "Vue.js", "Redux", "HTML5/CSS3"]
+    description: "Building responsive, modern user interfaces with the latest frameworks and tools.",
+    skills: ["HTML5", "CSS3", "JavaScript", "React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"]
   },
   {
-    title: "Backend",
+    title: "Backend & Database",
     icon: Server,
-    skills: ["Node.js", "Express", "Python", "PostgreSQL", "GraphQL", "Redis", "MongoDB", "Prisma"]
+    description: "Creating robust server-side logic and efficient data management systems.",
+    skills: ["Python", "PostgreSQL", "Node.js", "REST APIs", "Database Design", "Supabase"]
   },
   {
-    title: "DevOps & Tools",
+    title: "Design & Creative",
+    icon: PenTool,
+    description: "Designing beautiful digital assets and user-centric interfaces.",
+    skills: ["Figma", "Canva", "UI/UX Design", "Wireframing", "Prototyping", "Graphic Design"]
+  },
+  {
+    title: "Development Tools",
     icon: Wrench,
-    skills: ["Git", "Docker", "AWS", "CI/CD", "Linux", "Nginx", "Jest", "Webpack"]
+    description: "Essential tools that streamline the development workflow.",
+    skills: ["GitHub", "VS Code", "Terminal", "NPM/Bun", "DevTools", "Git Version Control"]
   },
   {
-    title: "Mobile & Other",
-    icon: Smartphone,
-    skills: ["React Native", "Flutter", "Figma", "UI/UX Design", "SEO", "Web Accessibility"]
+    title: "Soft Skills",
+    icon: Zap,
+    description: "Interpersonal qualities that enhance professional collaboration.",
+    skills: ["Communication", "Problem Solving", "Time Management", "Detail Oriented", "Fast Learning", "Adaptability"]
+  },
+  {
+    title: "Future Tech",
+    icon: Cpu,
+    description: "Exploring cutting-edge technologies to stay ahead in the field.",
+    skills: ["Prompt Engineering", "AI Integration", "Cloud Concepts", "Web Performance", "SEO Best Practices"]
   }
 ];
 
@@ -38,7 +57,7 @@ export default function Skills() {
   return (
     <PageTransition>
       <Navigation />
-      <main className="flex-1 container mx-auto px-4 py-12 md:py-20">
+      <main className="flex-1 container mx-auto px-4 py-12 md:py-20 pt-24 md:pt-32">
         <div className="max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -46,13 +65,13 @@ export default function Skills() {
             transition={{ duration: 0.5 }}
             className="text-center mb-16"
           >
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-4">Technical Skills</h1>
+            <h1 className="text-4xl md:text-5xl font-display font-bold mb-4">Expertise & <span className="text-primary">Skills</span></h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              A comprehensive toolkit that enables me to build scalable and robust applications from the ground up.
+              A comprehensive toolkit tailored for modern web development, design, and technical problem-solving.
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {skillCategories.map((category, index) => (
               <SkillCard 
                 key={category.title} 
@@ -76,20 +95,24 @@ function SkillCard({ category, index }: { category: typeof skillCategories[0], i
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="bg-card border border-border/50 rounded-2xl p-8 hover:border-primary/50 transition-colors group shadow-lg"
+      className="bg-card border border-border/50 rounded-2xl p-8 hover:border-primary/50 transition-all group shadow-lg hover:shadow-2xl hover:shadow-primary/5 h-full flex flex-col"
     >
-      <div className="flex items-center gap-4 mb-6">
-        <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform duration-300">
+      <div className="flex items-center gap-4 mb-4">
+        <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
           <Icon className="w-6 h-6" />
         </div>
-        <h2 className="text-2xl font-display font-bold">{category.title}</h2>
+        <h2 className="text-xl font-display font-bold">{category.title}</h2>
       </div>
       
-      <div className="flex flex-wrap gap-3">
+      <p className="text-muted-foreground text-sm mb-6 flex-1">
+        {category.description}
+      </p>
+      
+      <div className="flex flex-wrap gap-2 mt-auto">
         {category.skills.map((skill) => (
           <span 
             key={skill}
-            className="px-4 py-2 rounded-lg bg-secondary text-secondary-foreground text-sm font-medium border border-border/50 hover:border-primary/30 transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-secondary text-secondary-foreground text-xs font-semibold border border-border/50 hover:border-primary/30 transition-colors"
           >
             {skill}
           </span>

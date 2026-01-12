@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AnimatePresence } from "framer-motion";
+import { Phone, MessageSquare } from "lucide-react";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
@@ -26,12 +27,41 @@ function Router() {
   );
 }
 
+function FloatingButtons() {
+  const whatsappNumber = "03176153106";
+  const phoneNumber = "03176153106";
+
+  return (
+    <>
+      <a
+        href={`https://wa.me/${whatsappNumber}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="floating-button bg-[#25D366] bottom-24 right-6"
+        data-testid="link-whatsapp"
+      >
+        <MessageSquare className="w-6 h-6" />
+      </a>
+      <a
+        href={`tel:${phoneNumber}`}
+        className="floating-button bg-primary bottom-6 right-6"
+        data-testid="link-phone"
+      >
+        <Phone className="w-6 h-6" />
+      </a>
+    </>
+  );
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Router />
+        <div className="min-h-screen flex flex-col">
+          <Router />
+          <FloatingButtons />
+          <Toaster />
+        </div>
       </TooltipProvider>
     </QueryClientProvider>
   );
