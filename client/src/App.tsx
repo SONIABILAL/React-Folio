@@ -57,7 +57,8 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <div className="min-h-screen flex flex-col">
+        <div className="min-h-screen flex flex-col relative">
+          <div className="abstract-bg" />
           <Router />
           <FloatingButtons />
           <Toaster />
