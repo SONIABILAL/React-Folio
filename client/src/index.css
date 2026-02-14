@@ -1,15 +1,47 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-display: 'Outfit', sans-serif;
+  --font-display: 'Inter', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Premium Dark Minimalist Theme */
+  /* Light theme values */
+  --background: 0 0% 100%;
+  --foreground: 240 10% 3.9%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 3.9%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 3.9%;
+
+  --primary: 41 85% 52%; /* Sonia's Brand Color #edaf1c */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 240 4.8% 95.9%;
+  --secondary-foreground: 240 5.9% 10%;
+
+  --muted: 240 4.8% 95.9%;
+  --muted-foreground: 240 3.8% 46.1%;
+
+  --accent: 41 85% 52%;
+  --accent-foreground: 240 5.9% 10%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 240 5.9% 90%;
+  --input: 240 5.9% 90%;
+  --ring: 41 85% 52%;
+
+  --radius: 0.75rem;
+}
+
+.dark {
   --background: 240 10% 3.9%;
   --foreground: 0 0% 98%;
 
@@ -19,8 +51,8 @@
   --popover: 240 10% 3.9%;
   --popover-foreground: 0 0% 98%;
 
-  --primary: 41 85% 52%; /* Sonia's Brand Color #edaf1c */
-  --primary-foreground: 0 0% 100%;
+  --primary: 41 85% 52%;
+  --primary-foreground: 210 40% 98%;
 
   --secondary: 240 3.7% 15.9%;
   --secondary-foreground: 0 0% 98%;
@@ -29,7 +61,7 @@
   --muted-foreground: 240 5% 64.9%;
 
   --accent: 41 85% 52%;
-  --accent-foreground: 0 0% 100%;
+  --accent-foreground: 0 0% 98%;
 
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
@@ -37,64 +69,38 @@
   --border: 240 3.7% 15.9%;
   --input: 240 3.7% 15.9%;
   --ring: 41 85% 52%;
-
-  --radius: 1rem;
 }
 
 @layer base {
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground;
     font-family: var(--font-body);
-    background-image: 
-      radial-gradient(at 0% 0%, hsla(41, 85%, 52%, 0.1) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, hsla(41, 85%, 52%, 0.05) 0px, transparent 50%);
-    background-attachment: fixed;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    @apply tracking-tight font-semibold;
+    @apply tracking-tight font-bold;
   }
 }
 
 @layer components {
-  .abstract-bg {
-    @apply fixed inset-0 pointer-events-none opacity-[0.05] z-0;
-    background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%);
-    background-size: 40px 40px;
+  .glass-card {
+    @apply bg-card/50 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+  
+  .nav-link {
+    @apply relative text-muted-foreground transition-colors duration-200 hover:text-foreground;
+  }
+  
+  .nav-link.active {
+    @apply text-foreground font-medium;
   }
 
-  .premium-card {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.2)] hover:shadow-[0_12px_48px_rgba(0,0,0,0.3)] transition-all duration-500 rounded-3xl;
-  }
-
-  .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-[#f4c44d] to-primary;
-  }
-
-  .btn-premium {
-    @apply relative overflow-hidden bg-gradient-to-r from-primary to-[#f4c44d] text-white font-medium px-6 py-2 rounded-full shadow-[0_4px_12px_rgba(237,175,28,0.2)] hover:shadow-[0_8px_24px_rgba(237,175,28,0.3)] hover:-translate-y-0.5 transition-all duration-300 active:scale-95;
-  }
-
-  .btn-premium::after {
+  .nav-link.active::after {
     content: '';
-    @apply absolute inset-0 bg-white/20 opacity-0 hover:opacity-100 transition-opacity duration-300;
+    @apply absolute -bottom-1 left-0 w-full h-0.5 bg-primary rounded-full;
   }
 
-  .nav-link-premium {
-    @apply relative text-muted-foreground font-medium transition-all duration-300 hover:text-primary;
-  }
-
-  .nav-link-premium::after {
-    content: '';
-    @apply absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 rounded-full;
-  }
-
-  .nav-link-premium:hover::after, .nav-link-premium.active::after {
-    @apply w-full;
-  }
-
-  .nav-link-premium.active {
-    @apply text-primary;
+  .floating-button {
+    @apply fixed z-50 p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 text-white flex items-center justify-center;
   }
 }
