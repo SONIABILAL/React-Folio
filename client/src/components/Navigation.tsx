@@ -17,7 +17,7 @@ export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-xl border-b border-white/20">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/40 backdrop-blur-xl border-b border-white/10">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
@@ -63,7 +63,7 @@ export function Navigation() {
       <motion.div
         initial={false}
         animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
-        className="md:hidden overflow-hidden bg-white/95 backdrop-blur-2xl border-b border-border/40"
+        className="md:hidden overflow-hidden bg-black/95 backdrop-blur-2xl border-b border-white/10"
       >
         <div className="px-6 pt-2 pb-8 space-y-2">
           {navItems.map((item) => (
@@ -72,7 +72,7 @@ export function Navigation() {
                 className={`block px-4 py-4 rounded-2xl text-base font-medium transition-all ${
                   location === item.href
                     ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:bg-muted hover:text-primary"
+                    : "text-muted-foreground hover:bg-white/10 hover:text-primary"
                 }`}
                 onClick={() => setIsOpen(false)}
               >
